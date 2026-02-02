@@ -1,0 +1,9 @@
+target/
+node_modules/
+.git/
+.env
+*.exe
+*.pdb
+*.ps1
+Dockerfile
+.dockerignore

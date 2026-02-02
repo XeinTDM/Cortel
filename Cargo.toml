@@ -1,0 +1,59 @@
+[workspace]
+resolver = "2"
+members = [
+    "cortel-core",
+    "cortel-server",
+    "cortel-web",
+]
+
+[[workspace.metadata.leptos]]
+# The name of the project.
+name = "cortel"
+
+# The name used by wasm-bindgen/cargo-leptos for the JS/WASM bundle. Defaults to the crate name
+output-name = "cortel-web"
+
+# The package name of the binary crate.
+bin-package = "cortel-server"
+
+# The package name of the library crate.
+lib-package = "cortel-web"
+
+# The site root folder is where cargo-leptos generate all output. WARNING: all content of this folder will be erased on a rebuild. Use it in your server setup.
+site-root = "target/site"
+
+# The site-root relative folder where all compiled output (JS, WASM, CSS) is written
+site-pkg_dir = "pkg"
+
+# [Optional] The source CSS file. 
+tailwind-input-file = "cortel-web/style/main.css"
+
+# Assets source dir.
+assets-dir = "cortel-server/assets"
+
+# The IP and port where the server serves the content.
+site-addr = "127.0.0.1:3000"
+
+# The port to use for automatic reload monitoring
+reload-port = 3001
+
+# The browserlist query used for optimizing the CSS.
+browserquery = "defaults"
+
+# The environment Leptos will run in, usually either "DEV" or "PROD"
+env = "DEV"
+
+# The features to use when compiling the bin target
+bin-features = ["ssr"]
+
+# If the --no-default-features flag should be used for compiling the bin target
+bin-default-features = false
+
+# The features to use when compiling the lib target
+lib-features = ["hydrate"]
+
+# If the --no-default-features flag should be used for compiling the lib target
+lib-default-features = false
+
+# The profile to use for the lib target when compiling for release
+lib-profile-release = "wasm-release"
